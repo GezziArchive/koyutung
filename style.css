@@ -522,6 +522,7 @@ nav {
   transition: color 0.15s;
 }
 .info-contact a:hover { color: var(--ink); }
+.nowrap { white-space: nowrap; }
 
 .info-right {
   padding: 52px 56px 80px;
