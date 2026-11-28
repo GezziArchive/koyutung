@@ -47,6 +47,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ko Yu Tung 戈羽彤 · Koyutung</title>
   <meta name="description" content="Ko Yu Tung (戈羽彤), Taiwanese visual artist working with mineral pigments, metal leaf and gesso on paper mounted on wooden board." />
+  <link rel="canonical" href="https://www.koyutung.art/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Ko Yu Tung 戈羽彤" />
   <meta property="og:description" content="Mineral pigments, metal leaf and gesso on paper mounted on wooden board." />
@@ -54,6 +55,65 @@
   <meta property="og:image" content="https://www.koyutung.art/images/web/She_is_Coral.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="images/char_ge.png" />
+  <!-- 給 Google 看的藝術家資料 -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ko Yu Tung",
+  "alternateName": [
+    "戈羽彤",
+    "Koyutung"
+  ],
+  "url": "https://www.koyutung.art/",
+  "image": "https://www.koyutung.art/images/web/She_is_Coral.webp",
+  "jobTitle": "Visual artist",
+  "nationality": {
+    "@type": "Country",
+    "name": "Taiwan"
+  },
+  "birthPlace": {
+    "@type": "Place",
+    "name": "Kaohsiung, Taiwan"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Tunghai University"
+  },
+  "email": "mailto:koyutung.art@gmail.com",
+  "knowsAbout": [
+    "mineral pigment painting",
+    "metal leaf",
+    "gesso",
+    "pastel",
+    "contemporary art"
+  ],
+  "sameAs": [
+    "https://www.instagram.com/koyutung.art",
+    "https://www.keyuan.com.tw/artists/%E6%88%88%E7%BE%BD%E5%BD%A4"
+  ],
+  "subjectOf": [
+    {
+      "@type": "Article",
+      "name": "Interview | Taipei-Based Artist Ko Yu Tung",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Asian Art Contemporary"
+      },
+      "url": "https://asianartcontemporary.com/2026/07/11/interview-paris-based-artist-ko-yu-tung/"
+    },
+    {
+      "@type": "Article",
+      "name": "從車站間隔到教堂地下：《Mind The GAP》在倫敦打開一場青年藝術的空間實驗",
+      "publisher": {
+        "@type": "Organization",
+        "name": "非池中藝術網"
+      },
+      "url": "https://artemperor.tw/focus/7198"
+    }
+  ]
+}
+  </script>
   <script>
     // 開頁前先套用記住的模式，避免畫面閃一下
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -84,6 +144,7 @@
 </nav>
 
 <div id="indexPage">
+  <h1 class="sr-only">Ko Yu Tung 戈羽彤, Taiwanese visual artist</h1>
   <div class="hero">
     <div class="hero-left">
       <div class="hero-name" id="heroName">
@@ -161,7 +222,7 @@
     <div class="info-right">
 
       <section class="cv-section">
-        <div class="cv-label" data-i18n="cv.edu">Education</div>
+        <h2 class="cv-label" data-i18n="cv.edu">Education</h2>
         <div class="cv-entries">
           <div class="cv-row">
             <span class="cv-year">2020–2024</span>
@@ -171,7 +232,7 @@
       </section>
 
       <section class="cv-section">
-        <div class="cv-label" data-i18n="cv.solo">Solo Exhibitions</div>
+        <h2 class="cv-label" data-i18n="cv.solo">Solo Exhibitions</h2>
         <div class="cv-entries">
           <div class="cv-row">
             <span class="cv-year">2025</span>
@@ -189,12 +250,12 @@
       </section>
 
       <section class="cv-section info-photos-section">
-        <div class="cv-label" data-i18n="cv.photos">Photos</div>
+        <h2 class="cv-label" data-i18n="cv.photos">Photos</h2>
         <div class="info-photos" id="infoPhotos"></div>
       </section>
 
       <section class="cv-section">
-        <div class="cv-label" data-i18n="cv.group">Group Exhibitions</div>
+        <h2 class="cv-label" data-i18n="cv.group">Group Exhibitions</h2>
         <div class="cv-entries">
           <div class="cv-row">
             <span class="cv-year">2026</span>
@@ -268,7 +329,7 @@
       </section>
 
       <section class="cv-section">
-        <div class="cv-label" data-i18n="cv.press">Press</div>
+        <h2 class="cv-label" data-i18n="cv.press">Press</h2>
         <div class="cv-entries">
           <div class="cv-row">
             <span class="cv-year">2026</span>

@@ -206,6 +206,13 @@ function applyLang(l, animate) {
   }
 }
 
+// 圖片替代文字：作品名（中英）、媒材年份、作者，給搜尋引擎和螢幕閱讀器
+function altText(w) {
+  const zh = w.title.zh && w.title.zh !== w.title.en ? ` ${w.title.zh}` : '';
+  const meta = w.meta ? `, ${w.meta.replace(' · ', ', ')}` : '';
+  return `${w.title.en}${zh}${meta}, by Ko Yu Tung 戈羽彤`;
+}
+
 // ── Gallery ───────────────────────────────────
 
 function buildMasonry() {
@@ -225,7 +232,7 @@ function buildMasonry() {
 
     const img = document.createElement('img');
     img.src    = `${IMAGE_BASE}${w.image}`;
-    img.alt    = w.title.en;
+    img.alt    = altText(w);
     img.loading = 'lazy';
     img.onerror = () => { img.style.display = 'none'; };
     imgWrap.appendChild(img);
@@ -261,7 +268,7 @@ function renderWorkImages(w) {
   imageIndex = 0;
   const img = document.getElementById('workImg');
   img.src = `${IMAGE_BASE}${imgs[0]}`;
-  img.alt = w.title.en;
+  img.alt = altText(w);
 
   const prevBtn = document.getElementById('imgPrev');
   const nextBtn = document.getElementById('imgNext');
@@ -389,7 +396,7 @@ function buildInfoPhotos() {
     imgs.forEach(filename => {
       const img = document.createElement('img');
       img.src = `${IMAGE_BASE}${filename}`;
-      img.alt = w.title.en;
+      img.alt = altText(w);
       img.loading = 'lazy';
       img.onerror = () => { img.style.display = 'none'; };
       container.appendChild(img);
