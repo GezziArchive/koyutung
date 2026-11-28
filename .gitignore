@@ -1,3 +1,6 @@
 .vercel
 .env*.local
 images.7z
+dist/
+node_modules/
+.claude/

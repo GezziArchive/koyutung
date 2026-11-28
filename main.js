@@ -1,210 +1,45 @@
 // ─────────────────────────────────────────────
-//  KOYUTUNG — main.js
-//  Requires: gsap (CDN), works.js
+//  KOYUTUNG — main.js（首頁專用：作品集、作品頁、Info）
+//  Requires: gsap (CDN), i18n.js, works.js, site.js
+//  語言切換和素描紙／影子在 site.js，翻譯文字在 i18n.js
 // ─────────────────────────────────────────────
-
-const I18N = {
-  en: {
-    brand:            'Koyutung',
-    'char.bone':      'bone',
-    'char.skin':      'skin',
-    'char.flesh':     'flesh',
-    'mat.bone':       'paper<br/>plaster',
-    'mat.skin':       'gold leaf<br/>gel',
-    'mat.flesh':      'mineral<br/>powder',
-    'nav.works':      'Works',
-    'nav.info':       'Info',
-    'hero.desc':      'Layered in mineral pigment and gold leaf,<br/>the female body looks back.',
-    'svc.commission': 'Commission',
-    'svc.collab':     'Collaboration',
-    'svc.exchange':   'Exchange',
-    'theme.light':    'Sketch paper',
-    'theme.dark':     'Shadow',
-    back:             'All Works',
-    prev:             'Prev',
-    next:             'Next',
-    'info.name':      'Ko Yu Tung<br/><span class="info-name-zh">戈羽彤</span>',
-    'info.tagline':   'b. 1999, Kaohsiung<br/>Taipei · Paris',
-    'cv.edu':         'Education',
-    'cv.edu1':        'Tunghai University, BFA, Department of Fine Arts',
-    'cv.solo':        'Solo Exhibitions',
-    'cv.solo1':       'Ashen Carnival — Circus Growing in the Wasteland · Queen Marie Arts Space, New Taipei',
-    'cv.solo2':       'Halcyon Being · Kaisheng Art Center, Taichung',
-    'cv.solo3':       'Scales of Horizon · Fanghua Gallery, Tunghai University, Taichung',
-    'cv.group':       'Group Exhibitions',
-    'cv.group0':      'Mind the Gap · The Crypt Gallery, London',
-    'cv.group1':      'She · Neverland Gallery, Taipei',
-    'cv.group2':      'One Art Taipei · JR East Hotel Taipei, Taipei',
-    'cv.group3':      'The Realm of Dreaming Clouds · Queen Marie Arts Space, New Taipei',
-    'cv.group4':      'Future Light: Young Taiwanese Mineral Painters in an Age of Differentiation · Apollo Gallery, Taipei',
-    'cv.group5':      'Within the Intense Gaze · Dynasty Gallery, Taipei',
-    'cv.group16':     'The Ridge of Youth · Ke Yuan Gallery, Taichung',
-    'cv.group6':      'Taichung Art Fair · Solare Hotel, Taichung',
-    'cv.group7':      'New Voices in Art · Dadun Cultural Center, Taichung',
-    'cv.group8':      'Please Support: Tunghai Fine Arts BFA Class of 2024 Graduation Exhibition · Tunqu Arts Center, Taichung',
-    'cv.group9':      'Differentiation: Mineral Painting by Young Taiwanese Artists · Hong Genshen Museum of Art, Penghu',
-    'cv.group10':     'The Tottering Cow Is Not That Important After All · Dadun Cultural Center, Taichung',
-    'cv.group11':     'Shanghai-Taiwan Calligraphy and Painting Exhibition · Shiguang Hotel, Shanghai',
-    'cv.group12':     'Xiamen Cultural Expo · Xiamen Airport, Xiamen',
-    'cv.group13':     'Instructions of How to Be Together · Creative Studio No. 43, Tunghai University, Taichung',
-    'cv.group14':     'All · Dadun Cultural Center, Taichung',
-    'cv.group15':     'Small Window · Dadun Cultural Center, Taichung',
-    'cv.photos':      'Photos',
-    'cv.press':       'Press',
-  },
-  zh: {
-    brand:            'Koyutung',
-    'char.bone':      '骨質',
-    'char.skin':      '表皮',
-    'char.flesh':     '血肉',
-    'mat.bone':       '紙本<br/>石膏',
-    'mat.skin':       '金箔<br/>膠質',
-    'mat.flesh':      '礦物<br/>粉末',
-    'nav.works':      '作品',
-    'nav.info':       '關於',
-    'hero.desc':      '礦物顏料與金箔層層疊上，<br/>女性的身體也在回望。',
-    'svc.commission': '訂製委託',
-    'svc.collab':     '合作交流',
-    'svc.exchange':   '作品交換',
-    'theme.light':    '素描紙',
-    'theme.dark':     '影子',
-    back:             '所有作品',
-    prev:             '上一件',
-    next:             '下一件',
-    'info.name':      '戈羽彤<br/><span class="info-name-zh">Ko Yu Tung</span>',
-    'info.tagline':   '1999年生於高雄<br/>台北 · 巴黎',
-    'cv.edu':         '學歷',
-    'cv.edu1':        '東海大學美術學系 學士',
-    'cv.solo':        '個展',
-    'cv.solo1':       '沉默嘉年—廢土中生長的馬戲 · 瑪麗皇后藝術空間，新北',
-    'cv.solo2':       '寧靜存在 · 凱昇藝術中心，台中',
-    'cv.solo3':       '海與光之間的鱗片 · 東海大學芳華廳，台中',
-    'cv.group':       '聯展',
-    'cv.group0':      'Mind the Gap · The Crypt Gallery，倫敦',
-    'cv.group1':      '她 She · Neverland Gallery，台北',
-    'cv.group2':      'One Art Taipei · JR東日本大飯店台北，台北',
-    'cv.group3':      '密於雲夢之野 · 瑪麗皇后藝術空間，新北',
-    'cv.group4':      '未來光：差異化時代的臺灣青年膠彩畫家 · 阿波羅畫廊，台北',
-    'cv.group5':      '目光深切之裏 · 朝代畫廊，台北',
-    'cv.group16':     '青春嶺 · 科元藝術，台中',
-    'cv.group6':      '台中藝術博覽會 · 日月千禧酒店，台中',
-    'cv.group7':      '藝術新聲 · 大墩文化中心，台中',
-    'cv.group8':      '請支援：東海美術系109級學士班畢業展 · 屯區藝文中心，台中',
-    'cv.group9':      '差異化：台灣青年世代的膠彩畫 · 洪根深美術館，澎湖',
-    'cv.group10':     '搖搖欲墜的乳牛其實沒那麼重要 · 大墩文化中心，台中',
-    'cv.group11':     '滬臺書畫藝術展 · 拾光文旅，上海',
-    'cv.group12':     '廈門文化博覽會 · 廈門機場，廈門',
-    'cv.group13':     'Instructions of How to Be Together · 東海大學43號創意實習中心，台中',
-    'cv.group14':     '皆 · 大墩文化中心，台中',
-    'cv.group15':     '小軒窗 · 大墩文化中心，台中',
-    'cv.photos':      '照片',
-    'cv.press':       '媒體報導',
-  },
-  fr: {
-    brand:            'Koyutung',
-    'char.bone':      'os',
-    'char.skin':      'peau',
-    'char.flesh':     'chair',
-    'mat.bone':       'papier<br/>plâtre',
-    'mat.skin':       'feuille d’or<br/>colle',
-    'mat.flesh':      'poudre<br/>minérale',
-    'nav.works':      'Œuvres',
-    'nav.info':       'Infos',
-    'hero.desc':      'Sous les couches de pigments minéraux et de feuille d’or,<br/>le corps féminin vous regarde à son tour.',
-    'svc.commission': 'Commande',
-    'svc.collab':     'Collaboration',
-    'svc.exchange':   'Échange',
-    'theme.light':    'Papier',
-    'theme.dark':     'Ombre',
-    back:             'Toutes les œuvres',
-    prev:             'Précédente',
-    next:             'Suivante',
-    'info.name':      'Ko Yu Tung<br/><span class="info-name-zh">戈羽彤</span>',
-    'info.tagline':   'Née en 1999 à Kaohsiung<br/>Taipei · Paris',
-    'cv.edu':         'Formation',
-    'cv.edu1':        'Université Tunghai, licence de beaux-arts (BFA), département des beaux-arts',
-    'cv.solo':        'Expositions personnelles',
-    'cv.solo1':       'Ashen Carnival, Circus Growing in the Wasteland · Queen Marie Arts Space, Nouveau Taipei',
-    'cv.solo2':       'Halcyon Being · Centre d’art Kaisheng, Taichung',
-    'cv.solo3':       'Scales of Horizon · Galerie Fanghua, Université Tunghai, Taichung',
-    'cv.group':       'Expositions collectives',
-    'cv.group0':      'Mind the Gap · The Crypt Gallery, Londres',
-    'cv.group1':      'She · Neverland Gallery, Taipei',
-    'cv.group2':      'One Art Taipei · Hôtel JR East Taipei, Taipei',
-    'cv.group3':      'The Realm of Dreaming Clouds · Queen Marie Arts Space, Nouveau Taipei',
-    'cv.group4':      'Future Light: Young Taiwanese Mineral Painters in an Age of Differentiation · Galerie Apollo, Taipei',
-    'cv.group5':      'Within the Intense Gaze · Galerie Dynasty, Taipei',
-    'cv.group16':     'The Ridge of Youth · Ke Yuan Gallery, Taichung',
-    'cv.group6':      'Salon d’art de Taichung · Hôtel Solare, Taichung',
-    'cv.group7':      'New Voices in Art · Centre culturel de Dadun, Taichung',
-    'cv.group8':      'Please Support, exposition de fin d’études de la promotion 2024 du département des beaux-arts de Tunghai · Centre des arts de Tunqu, Taichung',
-    'cv.group9':      'Differentiation: Mineral Painting by Young Taiwanese Artists · Musée d’art Hong Genshen, Penghu',
-    'cv.group10':     'The Tottering Cow Is Not That Important After All · Centre culturel de Dadun, Taichung',
-    'cv.group11':     'Exposition de calligraphie et de peinture Shanghai-Taïwan · Hôtel Shiguang, Shanghai',
-    'cv.group12':     'Salon culturel de Xiamen · Aéroport de Xiamen, Xiamen',
-    'cv.group13':     'Instructions of How to Be Together · Studio de création n° 43, Université Tunghai, Taichung',
-    'cv.group14':     'All · Centre culturel de Dadun, Taichung',
-    'cv.group15':     'Small Window · Centre culturel de Dadun, Taichung',
-    'cv.photos':      'Photos',
-    'cv.press':       'Presse',
-  },
-};
 
 const IMAGE_BASE = 'images/web/';
 
-let lang         = 'en';
 let currentIndex = 0;
 
 // Exhibition / Artist 項目只出現在 Info 頁的照片區，不算在作品集裡
 const isGalleryWork = w => w.tag !== 'Exhibition' && w.tag !== 'Artist';
 
-// ── Language ──────────────────────────────────
+// 作品標題和筆記：這個語言沒填就用英文
+const workTitle = (w, l = lang) => w.title[l] || w.title.en;
+const workNote  = (w, l = lang) => (w.note[l] !== undefined ? w.note[l] : w.note.en) || '';
 
-function applyLang(l, animate) {
-  lang = l;
-  document.documentElement.lang = { en: 'en', zh: 'zh-Hant', fr: 'fr' }[l];
+const workPageOpen = () => document.getElementById('workPage').style.display === 'block';
 
-  const targets = Array.from(document.querySelectorAll('[data-i18n]'));
+// ── Language（首頁另外要換的：作品標題、作品頁文字）──
 
-  const doUpdate = () => {
-    targets.forEach(el => {
-      const val = I18N[l][el.dataset.i18n];
-      if (val !== undefined) el.innerHTML = val;
-    });
-    // sync gallery overlay titles
-    document.querySelectorAll('.overlay-title').forEach((el, i) => {
-      if (WORKS[i]) el.textContent = WORKS[i].title[l];
-    });
-    // sync open work page
-    if (document.getElementById('workPage').style.display !== 'none') {
-      document.getElementById('workTitle').textContent = WORKS[currentIndex].title[l];
-      document.getElementById('workNote').textContent  = WORKS[currentIndex].note[l];
-    }
+langHooks.push((l, animate) => {
+  document.querySelectorAll('.item').forEach(item => {
+    item.querySelector('.overlay-title').textContent = workTitle(WORKS[item.dataset.index], l);
+  });
+
+  if (!workPageOpen()) return;
+  const titleEl = document.getElementById('workTitle');
+  const noteEl  = document.getElementById('workNote');
+  const update = () => {
+    titleEl.textContent = workTitle(WORKS[currentIndex], l);
+    noteEl.textContent  = workNote(WORKS[currentIndex], l);
   };
-
   if (animate) {
-    gsap.to(targets, {
-      opacity: 0, duration: 0.14, ease: 'power1.in',
-      onComplete: () => {
-        doUpdate();
-        gsap.to(targets, { opacity: 1, duration: 0.24, ease: 'power2.out' });
-      },
+    gsap.to([titleEl, noteEl], {
+      opacity: 0, duration: 0.14,
+      onComplete: () => { update(); gsap.to([titleEl, noteEl], { opacity: 1, duration: 0.24 }); },
     });
-    if (document.getElementById('workPage').style.display !== 'none') {
-      const els = [document.getElementById('workTitle'), document.getElementById('workNote')];
-      gsap.to(els, {
-        opacity: 0, duration: 0.14,
-        onComplete: () => {
-          document.getElementById('workTitle').textContent = WORKS[currentIndex].title[l];
-          document.getElementById('workNote').textContent  = WORKS[currentIndex].note[l];
-          gsap.to(els, { opacity: 1, duration: 0.24 });
-        },
-      });
-    }
   } else {
-    doUpdate();
+    update();
   }
-}
+});
 
 // 圖片替代文字：作品名（中英）、媒材年份、作者，給搜尋引擎和螢幕閱讀器
 function altText(w) {
@@ -240,7 +75,8 @@ function buildMasonry() {
     // overlay
     const overlay = document.createElement('div');
     overlay.className = 'item-overlay';
-    overlay.innerHTML = `<div class="overlay-title">${w.title[lang]}</div><span class="overlay-tag">${w.tag}</span>`;
+    overlay.innerHTML = `<div class="overlay-title"></div><span class="overlay-tag">${w.tag}</span>`;
+    overlay.querySelector('.overlay-title').textContent = workTitle(w);
 
     item.appendChild(imgWrap);
     item.appendChild(overlay);
@@ -306,9 +142,9 @@ function goToImage(i, w) {
 
 function renderWork(idx) {
   const w = WORKS[idx];
-  document.getElementById('workTitle').textContent      = w.title[lang];
+  document.getElementById('workTitle').textContent      = workTitle(w);
   document.getElementById('workMeta').textContent       = w.meta;
-  document.getElementById('workNote').textContent       = w.note[lang];
+  document.getElementById('workNote').textContent       = workNote(w);
   const gallery = WORKS.filter(isGalleryWork);
   document.getElementById('workIndexLabel').textContent = `${gallery.indexOf(w) + 1} / ${gallery.length}`;
   renderWorkImages(w);
@@ -362,26 +198,29 @@ function navigateWork(dir) {
   });
 }
 
-// ── Theme：素描紙 / 影子 ───────────────────────
-// 沒有手動選過時跟隨系統設定；按過按鈕就記住選擇
+// ── Works / Info 切換 ─────────────────────────
 
-const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-function currentTheme() {
-  return document.documentElement.dataset.theme || (darkQuery.matches ? 'dark' : 'light');
-}
-
-function syncThemeButtons() {
-  const t = currentTheme();
-  document.querySelectorAll('.theme-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.themeChoice === t);
+function setActiveNav(key) {
+  document.querySelectorAll('.nav-center li').forEach(l => {
+    l.classList.toggle('active', l.dataset.i18n === key);
   });
 }
 
-function setTheme(t) {
-  document.documentElement.dataset.theme = t;
-  try { localStorage.setItem('theme', t); } catch (e) {}
-  syncThemeButtons();
+function showWorks() {
+  if (workPageOpen()) {
+    closeWork();
+  } else {
+    document.getElementById('infoPage').style.display  = 'none';
+    document.getElementById('indexPage').style.display = 'block';
+  }
+  setActiveNav('nav.works');
+}
+
+function showInfo() {
+  document.getElementById('workPage').style.display  = 'none';
+  document.getElementById('indexPage').style.display = 'none';
+  document.getElementById('infoPage').style.display  = 'block';
+  setActiveNav('nav.info');
 }
 
 // ── Init ──────────────────────────────────────
@@ -421,39 +260,22 @@ document.addEventListener('DOMContentLoaded', () => {
     { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.038, delay: 0.85 },
   );
 
-  // Nav: Works / Info
-  document.querySelectorAll('.nav-center li').forEach(li => {
-    li.addEventListener('click', () => {
-      const key = li.dataset.i18n;
-      if (key === 'nav.works') {
-        if (document.getElementById('workPage').style.display !== 'none') {
-          closeWork();
-        } else {
-          document.getElementById('infoPage').style.display  = 'none';
-          document.getElementById('indexPage').style.display = 'block';
-        }
-        document.querySelectorAll('.nav-center li').forEach(l => l.classList.remove('active'));
-        li.classList.add('active');
-      } else if (key === 'nav.info') {
-        document.getElementById('workPage').style.display  = 'none';
-        document.getElementById('indexPage').style.display = 'none';
-        document.getElementById('infoPage').style.display  = 'block';
-        document.querySelectorAll('.nav-center li').forEach(l => l.classList.remove('active'));
-        li.classList.add('active');
-      }
-    });
-  });
+  // Nav: Works / Info（Journal 和 Coulisses 是一般連結）
+  document.querySelectorAll('.nav-center li[data-i18n="nav.works"]').forEach(li => li.addEventListener('click', showWorks));
+  document.querySelectorAll('.nav-center li[data-i18n="nav.info"]').forEach(li => li.addEventListener('click', showInfo));
+
+  // 從隨筆頁點 Info 會帶著 #info 回來
+  if (location.hash === '#info') showInfo();
 
   // Back / brand navigation
   document.getElementById('backBtn').addEventListener('click', closeWork);
   document.getElementById('brandLink').addEventListener('click', () => {
-    if (document.getElementById('workPage').style.display !== 'none') {
+    if (workPageOpen()) {
       closeWork();
-    } else if (document.getElementById('infoPage').style.display !== 'none') {
+    } else if (document.getElementById('infoPage').style.display === 'block') {
       document.getElementById('infoPage').style.display  = 'none';
       document.getElementById('indexPage').style.display = 'block';
-      document.querySelectorAll('.nav-center li').forEach(l => l.classList.remove('active'));
-      document.querySelector('.nav-center li[data-i18n="nav.works"]').classList.add('active');
+      setActiveNav('nav.works');
     }
   });
 
@@ -462,21 +284,4 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('imgNext').addEventListener('click', () => goToImage(imageIndex + 1, WORKS[currentIndex]));
   document.getElementById('prevBtn').addEventListener('click', () => navigateWork(-1));
   document.getElementById('nextBtn').addEventListener('click', () => navigateWork(1));
-
-  // Theme switcher
-  syncThemeButtons();
-  darkQuery.addEventListener('change', syncThemeButtons);
-  document.querySelectorAll('.theme-btn').forEach(btn => {
-    btn.addEventListener('click', () => setTheme(btn.dataset.themeChoice));
-  });
-
-  // Language switcher
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.lang === lang) return;
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      applyLang(btn.dataset.lang, true);
-    });
-  });
 });
