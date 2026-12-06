@@ -68,6 +68,7 @@ const I18N = {
     'cv.group15':     'Small Window · Dadun Cultural Center, Taichung',
     'cv.photos':      'Photos',
     'cv.press':       'Press',
+    'cv.press.neverland': '<a href="https://www.neverland.gallery/en/blogs/journal/ko-yu-tung-jiaocai-mineral-pigment-painting" target="_blank" rel="noopener">Yu-Tung KO (戈羽彤): Jiaocai &amp; Mineral Pigment Painting · Neverland Gallery Journal ↗</a>',
   },
   zh: {
     brand:            'Koyutung',
@@ -120,6 +121,7 @@ const I18N = {
     'cv.group15':     '小軒窗 · 大墩文化中心，台中',
     'cv.photos':      '照片',
     'cv.press':       '媒體報導',
+    'cv.press.neverland': '<a href="https://www.neverland.gallery/blogs/journal/ko-yu-tung-jiaocai-mineral-pigment-painting" target="_blank" rel="noopener">戈羽彤 膠彩：Yu-Tung KO 是誰？膠彩畫與日本畫差在哪 · Neverland Gallery Journal ↗</a>',
   },
   fr: {
     brand:            'Koyutung',
@@ -172,5 +174,10 @@ const I18N = {
     'cv.group15':     'Small Window · Centre culturel de Dadun, Taichung',
     'cv.photos':      'Photos',
     'cv.press':       'Presse',
+    'cv.press.neverland': '<a href="https://www.neverland.gallery/en/blogs/journal/ko-yu-tung-jiaocai-mineral-pigment-painting" target="_blank" rel="noopener" lang="en">Yu-Tung KO (戈羽彤): Jiaocai &amp; Mineral Pigment Painting · Neverland Gallery Journal ↗</a>',
+  },
+  // 日文：介面還沒開放（LANGS 裡沒有 ja），先存著，之後加日文時直接使用
+  ja: {
+    'cv.press.neverland': '<a href="https://www.neverland.gallery/ja/blogs/journal/ko-yu-tung-jiaocai-mineral-pigment-painting" target="_blank" rel="noopener">戈羽彤（Ko Yu Tung）とは？鉱物顔料で「存在」を描く台湾の膠彩画家 · Neverland Gallery Journal ↗</a>',
   },
 };
