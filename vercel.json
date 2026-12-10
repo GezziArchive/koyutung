@@ -6,9 +6,11 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "koyutung.art" }],
-      "destination": "https://www.koyutung.art/:path*",
+      "source": "/(.*)",
+      "has": [
+        { "type": "host", "value": "koyutung.art" }
+      ],
+      "destination": "https://www.koyutung.art/$1",
       "permanent": true
     },
     {
