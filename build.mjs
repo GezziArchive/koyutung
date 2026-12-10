@@ -242,7 +242,22 @@ for (const p of posts) {
 
 const displayDate = date => date.replace(/-/g, '.');
 
-function page({ htmlLang, contentLang, title, description, canonical, ogType, ogImage, jsonLd, body }) {
+function page({ htmlLang, contentLang, title, description, canonical, ogType, ogImage, jsonLd, body,
+                noindex = false, navActive = 'journal' }) {
+  const journalActive = navActive === 'journal';
+  // 404 之類不給搜尋引擎收錄的頁面：不放 canonical、分享資料和 JSON-LD
+  const seo = noindex ? `  <meta name="robots" content="noindex" />
+` : `  <link rel="canonical" href="${canonical}" />
+  <meta property="og:type" content="${ogType}" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="${esc(ogImage)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+${jsonForScript(jsonLd)}
+  </script>
+`;
   return `<!DOCTYPE html>
 <!-- 這個檔案是 build.mjs 自動產生的，請改 carnet/ 裡的 .md 文章，不要直接改這裡 -->
 <html lang="${htmlLang}"${contentLang ? ' data-content-lang' : ''}>
@@ -251,21 +266,14 @@ function page({ htmlLang, contentLang, title, description, canonical, ogType, og
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
-  <link rel="canonical" href="${canonical}" />
-  <meta property="og:type" content="${ogType}" />
-  <meta property="og:title" content="${esc(title)}" />
-  <meta property="og:description" content="${esc(description)}" />
-  <meta property="og:url" content="${canonical}" />
-  <meta property="og:image" content="${esc(ogImage)}" />
-  <meta name="twitter:card" content="summary_large_image" />
+${seo}  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="/images/char_ge.png" />
-  <!-- 中文用的襯線字（只會下載頁面上用到的字） -->
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <!-- 字型：西文 Cormorant Garamond、EB Garamond；中文 Noto Serif TC（只會下載頁面上用到的字） -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap" />
-  <script type="application/ld+json">
-${jsonForScript(jsonLd)}
-  </script>
   <script>
     // 開頁前先套用記住的模式，避免畫面閃一下
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -280,7 +288,7 @@ ${jsonForScript(jsonLd)}
   <ul class="nav-center">
     <li><a href="/" data-i18n="nav.works">${t('nav.works')}</a></li>
     <li><a href="/#info" data-i18n="nav.info">${t('nav.info')}</a></li>
-    <li class="active"><a href="/carnet/" data-i18n="nav.journal" aria-current="page">${t('nav.journal')}</a></li>
+    <li${journalActive ? ' class="active"' : ''}><a href="/carnet/" data-i18n="nav.journal"${journalActive ? ' aria-current="page"' : ''}>${t('nav.journal')}</a></li>
     <li><a href="https://www.gezziarchive.com/index.html" target="_blank" rel="noopener">Coulisses ↗</a></li>
   </ul>
   <div class="nav-right">
@@ -372,12 +380,34 @@ const listItems = posts.length
 
 // 還沒有任何文章：首頁導覽列先不顯示「隨筆」，也不產生列表頁和 sitemap 網址
 // （寫了第一篇之後，下次部署就會自動出現）
+// 找不到網頁時顯示的 404.html（Vercel 會自動拿它來顯示，狀態碼維持 404）
+write('404.html', page({
+  htmlLang: 'en',
+  contentLang: false,
+  title: `${t('nf.title')} · ${AUTHOR}`,
+  description: t('nf.text'),
+  noindex: true,
+  navActive: null,
+  body: `<main class="notfound">
+  <p class="notfound-code">404</p>
+  <h1 class="notfound-title" data-i18n="nf.title">${t('nf.title')}</h1>
+  <p class="notfound-text" data-i18n="nf.text">${t('nf.text')}</p>
+  <ul class="notfound-links">
+    <li><a href="/" data-i18n="nf.home">${t('nf.home')}</a></li>
+    <li><a href="/" data-i18n="nav.works">${t('nav.works')}</a></li>
+    <li><a href="/#info" data-i18n="nav.info">${t('nav.info')}</a></li>
+  </ul>
+</main>`,
+}));
+
 if (!posts.length) {
-  const indexFile = path.join(OUT, 'index.html');
-  const NAV_LINK = /\n[ \t]*<li><a href="\/carnet\/"[^>]*>[^<]*<\/a><\/li>/;
-  const html = fs.readFileSync(indexFile, 'utf8');
-  if (NAV_LINK.test(html)) fs.writeFileSync(indexFile, html.replace(NAV_LINK, ''));
-  else warn('index.html：找不到導覽列的「隨筆」連結，沒辦法先把它藏起來');
+  const NAV_LINK = /\n[ \t]*<li[^>]*><a href="\/carnet\/"[^>]*>[^<]*<\/a><\/li>/;
+  for (const name of ['index.html', '404.html']) {
+    const file = path.join(OUT, name);
+    const html = fs.readFileSync(file, 'utf8');
+    if (NAV_LINK.test(html)) fs.writeFileSync(file, html.replace(NAV_LINK, ''));
+    else warn(`${name}：找不到導覽列的「隨筆」連結，沒辦法先把它藏起來`);
+  }
 }
 
 if (posts.length) write('carnet/index.html', page({

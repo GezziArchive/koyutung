@@ -28,7 +28,13 @@ http.createServer((req, res) => {
     return;
   }
   const target = stat && stat.isDirectory() ? path.join(file, 'index.html') : file;
-  if (!fs.existsSync(target)) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('404'); return; }
+  // 跟 Vercel 一樣：找不到的網址顯示 404.html，狀態碼維持 404
+  if (!fs.existsSync(target)) {
+    const nf = path.join(DIST, '404.html');
+    if (fs.existsSync(nf)) { res.writeHead(404, { 'Content-Type': TYPES['.html'] }); fs.createReadStream(nf).pipe(res); }
+    else res.writeHead(404, { 'Content-Type': 'text/plain' }).end('404');
+    return;
+  }
 
   res.writeHead(200, {
     'Content-Type': TYPES[path.extname(target).toLowerCase()] || 'application/octet-stream',
